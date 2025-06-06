@@ -62,3 +62,29 @@ Returns if the player is wearing a backpack. Useful if you want to check if the 
 ```cs
 bool Call("HasBackpack", Player player)
 ```
+
+## "AddPotstiaryRecord"
+
+Registers a custom Potstiary entry using the provided info. Entry saving and unlock logic is automatically handled by Reforged once registered, but placeable item and recipe logic is not.
+
+Only the first four arguments are necessary to register an entry, as shown:
+
+```cs
+bool Call("AddPotstiaryRecord", int/ushort itemType, int[] styles, string key);
+```
+
+Any number of additional arguments can be added in the following order for a more detailed entry:
+
+```cs
+bool Call("AddPotstiaryRecord", int/ushort itemType, int[] styles, string key, byte rating, bool hidden, bool/Action<int, ILoot> lootTable);
+```
+
+Passing `true` into the "lootTable" argument uses the vanilla pot loot table, and `false`, the default, uses no loot table. Otherwise, you can pass a method for a completely custom table.
+
+## "PotDiscovered"
+
+Returns whether a pot of the given Potstiary key was discovered by the player.
+
+```cs
+bool Call("PotDiscovered", string key, Player player);
+```
