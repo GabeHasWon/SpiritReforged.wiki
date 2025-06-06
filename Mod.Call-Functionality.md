@@ -76,7 +76,7 @@ bool Call("AddPotstiaryRecord", int/ushort itemType, int[] styles, string key);
 Any number of additional arguments can be added in the following order for a more detailed entry:
 
 ```cs
-bool Call("AddPotstiaryRecord", int/ushort itemType, int[] styles, string key, byte rating, bool hidden, bool/Action<int, ILoot> lootTable);
+bool Call("AddPotstiaryRecord", int/ushort itemType, int[] styles, string key, byte rating, bool hidden, bool/Action<int, ILoot> lootTable, LocalizedText description, LocalizedText displayName);
 ```
 
 Passing `true` into the "lootTable" argument uses the vanilla pot loot table, and `false`, the default, uses no loot table. Otherwise, you can pass a method for a completely custom table.
