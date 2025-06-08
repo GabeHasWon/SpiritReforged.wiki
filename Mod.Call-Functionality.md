@@ -7,6 +7,12 @@ All calls are in the format `reforged.Call("Function", parameters0...parametersN
 
 Both have exceptions built in - if you use a call wrong, it should throw. This is meant to make crossmod as clear and explicit as possible. Assume that for every call listed here, using the wrong amount of parameters, invalid types, out of range values (when possible) or outside of specific times (such as using a worldgen call outside of worldgen), it will throw. 
 
+## Conversion Calls (Upcoming)
+
+Reforged adds a bunch of tools for allowing cross mod conversion - for example, if I made a Wasteland evil alternate, I would be able to add a Wasted Savanna through mod calls.
+
+Refer to the Conversions page for more info.
+
 ## "AddUndead"
 
 Registers the given NPC ID as an "undead" creature for use in the Safekeeper's Ring functionality. 
