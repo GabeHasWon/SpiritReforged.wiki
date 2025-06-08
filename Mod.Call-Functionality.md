@@ -11,7 +11,7 @@ Both have exceptions built in - if you use a call wrong, it should throw. This i
 
 Reforged adds a bunch of tools for allowing cross mod conversion - for example, if I made a Wasteland evil alternate, I would be able to add a Wasted Savanna through mod calls.
 
-Refer to the Conversions page for more info.
+Refer to the [Conversions page](https://github.com/GabeHasWon/SpiritReforged/wiki/Conversions-(Upcoming)) for more info.
 
 ## "AddUndead"
 
