@@ -29,7 +29,9 @@ Allows the given reforgedTile to convert into convertedTile when converted by co
 In order to stop people from needing to clone a lot of code, or add a weak reference, we allow arbitrary copies of Acacia trees through this call. It behaves exactly like a normal Savanna tree, just with different sprites.
 
 ```cs
-bool Call("AddSavannaTree", string texturePath, string name, int anchorType)
+(bool, int) Call("AddSavannaTree", string texturePath, string name, int anchorType)
 ```
 
 Using the textures at `texturePath` - which are in [this format](https://github.com/GabeHasWon/SpiritReforged/blob/master/Content/Savanna/Tiles/AcaciaTree/AcaciaTree.png) - with the internal name `name`, create an Acacia tree clone that anchors only on `anchorType` (which would usually be your converted SavannaGrass).
+
+This method returns if it succeeded in adding the tree through `mod.AddContent` and either the resulting tile type if desired or -1 if it failed as a `(bool, int)`.
