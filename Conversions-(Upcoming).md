@@ -4,27 +4,23 @@ This is an extension of the [Mod Calls](https://github.com/GabeHasWon/SpiritRefo
 
 Furthermore, you can see an example of these in use using the [Spirit Crossmod example mod.](https://github.com/GabeHasWon/ExampleSpiritCrossmod)
 
-## "RegisterConversionTable"
+## "RegisterConversionSet"
 
-Takes a conversion ID and registers a conversion set for it using the given dictionary. This will only return true, throwing otherwise.
-
-```cs
-bool Call("RegisterConversionTable", int conversionType, Dictionary<int, int> tileToTileConversion)
-```
-
-The dictionary is always indexed by `reforgedId`, so if you want to convert `SavannaGrass` to `yourTileId`, you'd `Add(reforged.Find<ModTile>("SavannaGrass").Type, yourTileId);` You may want to get our content, such as SavannaGrass, with TryFind for safety.
-
-If the conversion already has a handler registered, it will add the dictionary to the existing handler.
-
-## "RegisterConversionTile"
-
-Like RegisterConversionTable, but for only one tile. This will only return true, throwing otherwise.
+Registers a conversion set keyed by the first and second arguments, resulting in the final provided tile type.
 
 ```cs
-bool Call("RegisterConversionTile", int conversionType, int reforgedTile, int convertedTile)
+bool Call("RegisterConversionSet", string setName, int conversionType/tileType, int resultingTileType)
 ```
 
-Allows the given reforgedTile to convert into convertedTile when converted by conversionType. Creates a handler if there isn't one already.
+A conversion set is an internal utility used by Spirit to simplify conversion behaviour spanning multiple different tiles, so that modders can avoid registering conversions explicitly for every tile type. For example, Savanna grass and all of its variants share a set, which can be accessed using the internal name `SavannaGrass`. By convention, the name of a set equals the internal name of the default, or purity tile related to it.
+
+In order to become familiar with conversion sets and how they're used, you may need to look up specific examples in the source code. The second argument of a set relies on the nature of the tile and is therefore not consistent. Tiles in Spirit convert through one of two methods; the `ModTile.Convert` hook, usually used by solid single tiles; and the `ModTile.TileFrame` hook, used by anchored frame-important tiles. If a tile converts using the first method, the second argument of the set will be a conversion ID. If a tile uses the second method, the second argument will be a tile ID (the anchor).
+
+If you need to register multiple conversions to a single set at once, you can pass the final two arguments as a dictionary, like so:
+
+```cs
+bool Call("RegisterConversionSet", string setName, Dictionary<int, int> conversionTypes/tileTypes)
+```
 
 ## "AddSavannaTree"
 
