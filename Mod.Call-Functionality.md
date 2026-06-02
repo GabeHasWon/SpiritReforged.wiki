@@ -7,12 +7,6 @@ All calls are in the format `reforged.Call("Function", parameters0...parametersN
 
 Both have exceptions built in - if you use a call wrong, it should throw. This is meant to make crossmod as clear and explicit as possible. Assume that for every call listed here, using the wrong amount of parameters, invalid types, out of range values (when possible) or outside of specific times (such as using a worldgen call outside of worldgen), it will throw. 
 
-## Conversion Calls (Upcoming)
-
-Reforged adds a bunch of tools for allowing cross mod conversion - for example, if I made a Wasteland evil alternate, I would be able to add a Wasted Savanna through mod calls.
-
-Refer to the [Conversions page](https://github.com/GabeHasWon/SpiritReforged/wiki/Conversions-(Upcoming)) for more info.
-
 ## "AddUndead"
 
 Registers the given NPC ID as an "undead" creature for use in the Safekeeper's Ring functionality. 
@@ -31,17 +25,20 @@ bool Call("AddUndead", int npcType, bool excludeDeathAnim)
 
 Same as the above, but optionally stops the death animation functionality from working. This is in case your NPC already has a death animation that you don't want overriden.
 
-## "GetSavannaArea"
+## "GetSavannaAreas" or "GetSaltFlatsAreas"
 
-One overload, returns a Rectangle that describes the savanna's generation area. Returns an invalid or useless rectangle outside of worldgen, or before the Savanna pass.
+One overload, returns a List<Rectangle> that describes the Savanna or Salt Flats's generation area(s). This returns an empty list when the respective ecotone wasn't yet populated. Multiple rectangles are only used when the ecotone selector is enabled & used.
 
 ```cs
-Rectangle Call("GetSavannaArea")
+Rectangle Call("GetSavannaAreas")
+Rectangle Call("GetSaltFlatsAreas")
 ```
 
 ## "SetSavannaArea"
 
 Sets the savanna's generation area during worldgen. This should be used if you have custom generation for the Savanna, or you need to modify the area for some reason. It then returns the Rectangle if successful.
+
+This DOES NOT spawn a savanna in the given area, it just allows the savanna to count as placed in the area.
 
 ```cs
 Rectangle Call("SetSavannaArea", Rectangle area)
